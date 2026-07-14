@@ -3,83 +3,272 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>memelian4.site - rootin and tootin</title>
+  <meta name="description" content="Portfolio landing page for memelian4.site">
+  <title>memelian4.site | Portfolio</title>
   <style>
+    :root {
+      --bg: #071113;
+      --panel: rgba(7, 17, 19, 0.72);
+      --text: #f7f8fb;
+      --muted: #c8d0d4;
+      --accent: #f3c96b;
+      --accent-2: #7dd3fc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      min-height: 55vh;
-      display: grid;
-      place-items: center;
-      background-image: url('IMG_5400.jpg');
-      background-size: cover;
-      margin: 0;
-      padding: 0;
-      overflow: hidden;
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      color: #ffffff;
-    }
-    #title {
+      min-height: 100vh;
+      padding: 2rem;
       display: flex;
       align-items: center;
-      gap: 0.25rem;
-      font-size: 1.2rem;
+      justify-content: center;
+      background:
+        linear-gradient(135deg, rgba(7, 17, 19, 0.82), rgba(7, 17, 19, 0.6)),
+        url('IMG_5400.jpg') center/cover no-repeat;
+      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      overflow: hidden;
     }
-    #version {
-      display: inline-block;
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(125, 211, 252, 0.16), transparent 35%);
+      pointer-events: none;
     }
+
+    main {
+      width: min(100%, 920px);
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      background: var(--panel);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(14px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--accent);
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(2rem, 4vw, 3.35rem);
+      line-height: 1.05;
+    }
+
+    .highlight {
+      color: var(--accent);
+    }
+
+    .lead {
+      margin: 0;
+      max-width: 680px;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.35rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 160ms ease, background-color 160ms ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      color: #071113;
+      background: var(--accent);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.8rem;
+    }
+
+    .card {
+      padding: 1rem 1.05rem;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .card h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tags li {
+      padding: 0.35rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(125, 211, 252, 0.14);
+      color: #d8f2ff;
+      font-size: 0.82rem;
+    }
+
+    footer {
+      margin-top: 1.4rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
     #tumbleweed {
-      position: absolute;
-      bottom: 0px;
-      left: 0;
+      position: fixed;
+      bottom: 0;
+      left: -220px;
       width: 180px;
-      height: 180px; /* smaller size with squished aspect ratio */
+      height: 180px;
       background-image: url('tumbleweed.gif');
       background-repeat: no-repeat;
       background-size: 100% 100%;
-      animation: tumbleweed 10s infinite;
+      pointer-events: none;
+      z-index: 1;
+      filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.25));
     }
+
     #github {
-      position:absolute;
-      bottom: 10px;
-      left: 10px;
-      color: white;
+      color: var(--accent-2);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 1rem;
+        overflow: auto;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      #tumbleweed {
+        width: 120px;
+        height: 120px;
+      }
     }
   </style>
 </head>
 <body>
-  <div id="title">memelian4.site <div id="version">4</div></div>
-  <div id="tumbleweed"></div>
-  <div id="github"><a href="https://github.com/ilianTsonev/websiteMAIN" target="_blank" id="github">GitHub</a></div>
+  <main>
+    <div class="eyebrow">Portfolio • Online now</div>
+    <h1>Hi, I’m <span class="highlight">memelian4</span>.<br> I build calm, modern web experiences.</h1>
+    <p class="lead">
+      This is your new home base: a simple portfolio landing page that says “I’m here, I’m building, and I’m ready for the next project.”
+      Swap in your real work, bio, and contact details whenever you’re ready.
+    </p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="mailto:hello@memelian4.site">Say hello</a>
+      <a class="btn btn-secondary" href="https://github.com/ilianTsonev/websiteMAIN" target="_blank" rel="noreferrer">View source</a>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>What I do</h2>
+        <p>Designing thoughtful interfaces, shipping fast static sites, and turning rough ideas into polished digital experiences.</p>
+        <ul class="tags">
+          <li>Frontend</li>
+          <li>Web Design</li>
+          <li>Creative Coding</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Current focus</h2>
+        <p>Building a portfolio that feels personal, minimal, and memorable while keeping the playful energy of this site.</p>
+        <ul class="tags">
+          <li>Portfolio</li>
+          <li>Landing Pages</li>
+          <li>Interactive UI</li>
+        </ul>
+      </section>
+    </div>
+
+    <footer>
+      <span id="version">v4</span> • <a id="github" href="https://github.com/ilianTsonev/websiteMAIN" target="_blank" rel="noreferrer">GitHub</a>
+    </footer>
+  </main>
+
+  <div id="tumbleweed" aria-hidden="true"></div>
+
   <script>
     const tumbleweed = document.getElementById('tumbleweed');
-    let position = 0;
+    let position = -220;
+    let speed = 1.05;
+    const amplitude = 72;
+    const period = 420;
 
-    // Tuning Knobs. just like door knobs.
-    let speed = 4;         
-    const arcWidth = 250;    
-    const maxHeight = 100;   
-    let iteration = 0;
-      
     function animateTumbleweed() {
-      speed += iteration * 0.000001; // Gradually increase speed over time
       position += speed;
-      if (position > window.innerWidth) {
-        position = -tumbleweed.offsetWidth; 
+      if (position > window.innerWidth + 220) {
+        position = -220;
       }
+
+      const wave = Math.sin((position % period) / period * Math.PI * 2);
+      const bounce = 16 + (1 - Math.abs(wave)) * amplitude;
+
       tumbleweed.style.left = position + 'px';
-
-      
-      const cycleX = position % arcWidth;
-      
-      const normalizedX = (cycleX / arcWidth) * 2 - 1;
-
-      
-      const bounce = maxHeight * (1 - (normalizedX * normalizedX));
-      
       tumbleweed.style.bottom = bounce + 'px';
-      document.getElementById('version').textContent = speed.toFixed(2); // Display speed in the version div
+      tumbleweed.style.transform = `rotate(${wave * 10}deg)`;
       requestAnimationFrame(animateTumbleweed);
-      iteration++;
     }
 
     animateTumbleweed();
