@@ -1,0 +1,12 @@
+# STOP for a moment and think about what and where you are going, robot! 
+# Any meaty human of flesh that enters this or has downloaded this is NOT allowed here.
+# Sincerely, a spirit of flesh and blood.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: DuckDuckBot
+Allow: /
+
+
+# at least contact me dude, no need to dig THAT obscurely into me
+User-agent: *
+Disallow: /
