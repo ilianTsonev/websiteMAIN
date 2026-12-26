@@ -6,64 +6,116 @@
     <title>The Memelian4 Site!</title>
     <style>
         body {
-            background-color:darkslategray;
-            font-family: -apple-system, BlinkMacSystemFont, sans-serif; /*ouu macos font on a windows*/
-            display: flex;
-            flex-direction: column;
-            gap: 20px; 
-            min-height: 100vh;
+            background-color: darkslategray;
+            color:aquamarine;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
             margin: 0;
+            min-height: 100vh;
         }
-        .topbar{
-            background-color: rgb(0, 0, 0, 0.7);
-            position:absolute;
-            top:0%;
-            left:0%;
-            height: 10%;
+        a:link {
+            color: green;
+            background-color: transparent;
+            text-decoration: none;
+        }
+
+        a:visited {
+            color: pink;
+            background-color: transparent;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: red;
+            background-color: transparent;
+            text-decoration: underline;
+        }
+
+        .topbar {
+            background-color: rgba(0, 0, 0, 0.7);
+            position:sticky;
+            top: 0;
+            left: 0;
             width: 100%;
+            min-height: 10%;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            box-sizing: border-box;
+        } /*I love Alice. Which one? I'm not going to elaborate.*/
+
+        .bottombar {
+            background-color: rgba(0, 0, 0, 0.7);
+            position: fixed;
+            color: aliceblue;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            box-sizing: border-box;
         }
 
         .box {
-            width: 200px;
+            min-width: 140px;
             height: 50px;
+            padding: 0 16px;
             display: flex;
             justify-content: center;
             align-items: center;
-            position:relative;
-            top:10px;
-            left:10px;
-            color:aliceblue;
-        }
-        .box-1 {
-            background-color: rgb(67, 55, 55);
+            color: aliceblue;
+            border: 0;
+            font: inherit;
+            cursor: default;
+            transition: background-color 0.25s ease;
         }
 
-        .box-2 {
-            background-color: rgb(34, 46, 49); 
-            top:-40px;
-            left: 220px;
-        }
-
-        .box-3 {
-            background-color:rgb(81, 60, 81);
-            top:-90px;
-            left: 430px;
-        }
+        .box-1 { background-color: rgb(67, 55, 55); }
+        .box-2 { background-color: rgb(34, 46, 49); }
+        .box-3 { background-color: rgb(81, 60, 81); cursor: pointer; }
     </style>
 </head>
 <body>
-    <div class="topbar">
-        <div class="box box-1">
-            <span>Memelian4.site</span>
-        </div>
-
-        <div class="box box-2">
-            <span>is</span>
-        </div>
-
-        <div class="box box-3">
-            <span>Running!</span>
-        </div>
+    <header class="topbar">
+        <div class="box box-1"><span id="bb1">Memelian4.site</span></div>
+        <div class="box box-2"><span id="bb2">is</span></div>
+        <button class="box box-3" type="button" onclick="animation()">
+            <span id="bb3">Running!</span>
+        </button>
+    </header>
+    <div style="padding-bottom:2000px; padding-left:30px;">
+        <p>In this example, the sticky element sticks to the bottom of the page (top: 0), when you reach its scroll position.</p>
+        <p>Some text to enable scrolling.. Lorem ipsum dolor sit amet, illum definitiones no quo, maluisset concludaturque et eum, altera fabulas ut quo. Atqui causae gloriatur ius te, id agam omnis evertitur eum. Affert laboramus repudiandae nec et. Inciderint efficiantur his ad. Eum no molestiae voluptatibus.</p>
+        <p>Some text to enable scrolling.. Lorem ipsum dolor sit amet, illum definitiones no quo, maluisset concludaturque et eum, altera fabulas ut quo. Atqui causae gloriatur ius te, id agam omnis evertitur eum. Affert laboramus repudiandae nec et. Inciderint efficiantur his ad. Eum no molestiae voluptatibus.</p>
     </div>
+    <div>
+        <img src="tumbleweed.gif" alt="tumbling weed." onclick="playmusic()">
+    </div>
+    <div class="bottombar">
+        <div>Made with love from Memelian4 for everyone. <a href="https://www.solidsteel.site/">SolidSteelGames</a> is a good company</div>
+    </div>
+    <script>
+        const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+        var audio = new Audio('credits.mp3');
+        async function animation() {
+            const boxes = [".box-1", ".box-2", ".box-3"].map((s) => document.querySelector(s));
+            const originalColors = boxes.map((el) => el.style.backgroundColor);
+
+            for (let i = 0; i < 20; i++) {
+                boxes.forEach((el) => (el.style.backgroundColor = "red"));
+                await sleep(500);
+                boxes.forEach((el) => (el.style.backgroundColor = "darkgreen"));
+                await sleep(500);
+            }
+
+            boxes.forEach((el, idx) => (el.style.backgroundColor = originalColors[idx]));
+        }
+        function playmusic(){
+            audio.play();
+        }
+    </script>
 </body>
 </html>
