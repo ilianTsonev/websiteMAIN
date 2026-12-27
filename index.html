@@ -32,12 +32,13 @@
 
         .topbar {
             background-color: rgba(0, 0, 0, 0.7);
-            position:sticky;
+            position: sticky;
             top: 0;
             left: 0;
             width: 100%;
-            min-height: 10%;
+            min-height: 64px;
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             gap: 10px;
             padding: 10px;
@@ -60,9 +61,11 @@
         }
 
         .box {
-            min-width: 140px;
+            flex: 1 1 120px; /* Mobile optimizations */
+            min-width: 0;    /* allows flex items to shrink below content width */
+            max-width:200px;
             height: 50px;
-            padding: 0 16px;
+            padding: 0 12px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -72,7 +75,16 @@
             cursor: default;
             transition: background-color 0.25s ease;
         }
-
+        /*
+        @media (max-width: 520px) {
+            .box-1, .box-2 {
+                flex: 1 1 calc(50% - 5px);
+            }
+            .box-3 {
+                flex: 1 1 100%;
+            }
+        }
+        */
         .box-1 { background-color: rgb(67, 55, 55); }
         .box-2 { background-color: rgb(34, 46, 49); }
         .box-3 { background-color: rgb(81, 60, 81); cursor: pointer; }
@@ -80,29 +92,30 @@
 </head>
 <body>
     <header class="topbar">
-        <div class="box box-1"><span id="bb1">Memelian4.site</span></div>
+        <div class="box box-1" onclick="legacywebsite(0)"><span id="bb1">Memelian4.site</span></div>
         <div class="box box-2"><span id="bb2">is</span></div>
         <button class="box box-3" type="button" onclick="animation()">
             <span id="bb3">Running!</span>
         </button>
     </header>
-    <div style="padding-bottom:2000px; padding-left:30px;">
-        <p>In this example, the sticky element sticks to the bottom of the page (top: 0), when you reach its scroll position.</p>
+    <div style="padding-bottom:2000px; padding-left:30px; padding-right:30px;"> <!--sum of padding bottom should always be 2000px-->
+        <p>In this example, the sticky element sticks to the <div onclick="legacywebsite(1)">bottom</div> of the page (top: 0), when you reach its scroll position.</p>
         <p>Some text to enable scrolling.. Lorem ipsum dolor sit amet, illum definitiones no quo, maluisset concludaturque et eum, altera fabulas ut quo. Atqui causae gloriatur ius te, id agam omnis evertitur eum. Affert laboramus repudiandae nec et. Inciderint efficiantur his ad. Eum no molestiae voluptatibus.</p>
         <p>Some text to enable scrolling.. Lorem ipsum dolor sit amet, illum definitiones no quo, maluisset concludaturque et eum, altera fabulas ut quo. Atqui causae gloriatur ius te, id agam omnis evertitur eum. Affert laboramus repudiandae nec et. Inciderint efficiantur his ad. Eum no molestiae voluptatibus.</p>
     </div>
     <div>
-        <img src="tumbleweed.gif" alt="tumbling weed." onclick="playmusic()">
+        <img src="Assets/tumbleweed.gif" alt="tumbling weed." onclick="playmusic()"> <!--Intentionally hidden-->
     </div>
     <div class="bottombar">
         <div>Made with love from Memelian4 for everyone. <a href="https://www.solidsteel.site/">SolidSteelGames</a> is a good company</div>
     </div>
     <script>
         const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-        var audio = new Audio('credits.mp3');
+        var audio = new Audio('Audio/credits.mp3');
+        const websites = ["Websites/4530s.html","Websites/450G1.html"]
         async function animation() {
             const boxes = [".box-1", ".box-2", ".box-3"].map((s) => document.querySelector(s));
-            const originalColors = boxes.map((el) => el.style.backgroundColor);
+            let originalColors = boxes.map((el) => el.style.backgroundColor); //el cinco that works
 
             for (let i = 0; i < 20; i++) {
                 boxes.forEach((el) => (el.style.backgroundColor = "red"));
@@ -115,6 +128,9 @@
         }
         function playmusic(){
             audio.play();
+        }
+        function legacywebsite(num){ //I feel like href can be used too.... nah let it ride
+            window.open(websites[num])
         }
     </script>
 </body>
