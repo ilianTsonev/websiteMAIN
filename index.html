@@ -120,7 +120,8 @@
     <button id="show-btn" type="button">Load heavy image</button>
     <img
         id="heavy-img"
-        data-src="Assets/IMG_8268.png"
+        data-heic="Assets/IMG_3655.HEIC"
+        data-fallback="Assets/IMG_8268.png"
         alt="High-resolution diagram"
         hidden
     />
@@ -168,15 +169,20 @@
 
         //heavy picture test
         btn.addEventListener("click", () => {
-            if (!img.src) {
-            img.addEventListener("load", () => {
-                img.hidden = false;
-            }, { once: true });
-
-            img.src = img.dataset.src;
-            } else {
+            if (img.dataset.loaded) {
             img.hidden = !img.hidden;
+            return;
             }
+
+            img.dataset.loaded = "1";
+            img.addEventListener("load", () => { img.hidden = false; }, { once: true });
+            img.addEventListener("error", () => {
+            if (img.dataset.triedFallback) return;
+            img.dataset.triedFallback = "1";
+            img.src = img.dataset.fallback;
+            });
+
+            img.src = img.dataset.heic;
         });
     </script>
 </body>
