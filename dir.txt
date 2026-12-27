@@ -1,4 +1,7 @@
-IMG_5400.jpg
+Assets/
+Audio/
+Websites/
+dir.txt
 index.html
+favicon.ico
 robots.txt
-tumbleweed.gif

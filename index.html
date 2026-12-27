@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Memelian4 Site!</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
     <style>
         body {
             background-color: darkslategray;
@@ -43,12 +44,12 @@
             gap: 10px;
             padding: 10px;
             box-sizing: border-box;
-        } /*I love Alice. Which one? I'm not going to elaborate.*/
+        } 
 
         .bottombar {
             background-color: rgba(0, 0, 0, 0.7);
             position: fixed;
-            color: aliceblue;
+            color: aliceblue; /*I love Alice. Which one? I'm not going to elaborate.*/
             bottom: 0;
             left: 0;
             width: 100%;
@@ -88,6 +89,17 @@
         .box-1 { background-color: rgb(67, 55, 55); }
         .box-2 { background-color: rgb(34, 46, 49); }
         .box-3 { background-color: rgb(81, 60, 81); cursor: pointer; }
+
+        #heavy-img,
+        #viewer img {
+        display: block;
+        max-width: min(100vw, 100%);
+        max-height: 75vh;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        padding-left:10px;
+        }
     </style>
 </head>
 <body>
@@ -98,10 +110,22 @@
             <span id="bb3">Running!</span>
         </button>
     </header>
-    <div style="padding-bottom:2000px; padding-left:30px; padding-right:30px;"> <!--sum of padding bottom should always be 2000px-->
-        <p>In this example, the sticky element sticks to the <div onclick="legacywebsite(1)">bottom</div> of the page (top: 0), when you reach its scroll position.</p>
+    <div style="padding-bottom:1000px; padding-left:30px; padding-right:30px;"> <!--sum of padding bottom should always be 2000px-->
+        <p>In this example, the sticky element sticks to the <c onclick="legacywebsite(1)">bottom</c> of the page (top: 0), when you reach its scroll position.</p>
         <p>Some text to enable scrolling.. Lorem ipsum dolor sit amet, illum definitiones no quo, maluisset concludaturque et eum, altera fabulas ut quo. Atqui causae gloriatur ius te, id agam omnis evertitur eum. Affert laboramus repudiandae nec et. Inciderint efficiantur his ad. Eum no molestiae voluptatibus.</p>
         <p>Some text to enable scrolling.. Lorem ipsum dolor sit amet, illum definitiones no quo, maluisset concludaturque et eum, altera fabulas ut quo. Atqui causae gloriatur ius te, id agam omnis evertitur eum. Affert laboramus repudiandae nec et. Inciderint efficiantur his ad. Eum no molestiae voluptatibus.</p>
+        <br>
+        <p>It's nearing pretty close to 2027 from when I'm writing this, so take care and may we all be happy with everything that we have.</p>
+    </div>
+    <button id="show-btn" type="button">Load heavy image</button>
+    <img
+        id="heavy-img"
+        data-src="Assets/IMG_8268.png"
+        alt="High-resolution diagram"
+        hidden
+    />
+    <div style="padding-bottom:1000px; padding-left:10px; padding-right:30px;">
+        <img src="Assets/IMG_5400.jpg" alt="a good background. a cookie recipe for crawlers" style="width: 60%;">
     </div>
     <div>
         <img src="Assets/tumbleweed.gif" alt="tumbling weed." onclick="playmusic()"> <!--Intentionally hidden-->
@@ -112,7 +136,11 @@
     <script>
         const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
         var audio = new Audio('Audio/credits.mp3');
-        const websites = ["Websites/4530s.html","Websites/450G1.html"]
+        const websites = ["Websites/4530s.html","Websites/450G1.html", "https://www.solidsteel.site/"]
+        const btn = document.getElementById("show-btn");
+        const img = document.getElementById("heavy-img");
+
+        //animation
         async function animation() {
             const boxes = [".box-1", ".box-2", ".box-3"].map((s) => document.querySelector(s));
             let originalColors = boxes.map((el) => el.style.backgroundColor); //el cinco that works
@@ -126,12 +154,30 @@
 
             boxes.forEach((el, idx) => (el.style.backgroundColor = originalColors[idx]));
         }
+
+        //music
         function playmusic(){
             audio.play();
         }
+
+        //Open a secondary website
         function legacywebsite(num){ //I feel like href can be used too.... nah let it ride
             window.open(websites[num])
         }
+
+
+        //heavy picture test
+        btn.addEventListener("click", () => {
+            if (!img.src) {
+            img.addEventListener("load", () => {
+                img.hidden = false;
+            }, { once: true });
+
+            img.src = img.dataset.src;
+            } else {
+            img.hidden = !img.hidden;
+            }
+        });
     </script>
 </body>
 </html>
