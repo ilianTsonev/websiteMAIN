@@ -9,11 +9,11 @@
         body {
             background-color: darkslategray;
             color:aquamarine;
-            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif; /*ouuu apple font on windows*/
             margin: 0;
             min-height: 100vh;
         }
-        a:link {
+        a {
             color: green;
             background-color: transparent;
             text-decoration: none;
@@ -132,7 +132,7 @@
         <img src="Assets/tumbleweed.gif" alt="tumbling weed." onclick="playmusic()"> <!--Intentionally hidden-->
     </div>
     <div class="bottombar">
-        <div>Made with love from Memelian4 for everyone. <a href="https://www.solidsteel.site/">SolidSteelGames</a> is a good company</div>
+        <div>Made with love from Memelian4 for everyone. <a onclick="legacywebsite(2)">SolidSteelGames</a> is a good company</div>
     </div>
     <script>
         const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

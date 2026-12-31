@@ -1,0 +1,6 @@
+# security.txt
+# Generated using Security.txt Generator
+
+Contact: mailto:pools.stock-0q@icloud.com
+Expires: 2027-12-31T09:16:00Z
+Preferred-Languages: en, bg
